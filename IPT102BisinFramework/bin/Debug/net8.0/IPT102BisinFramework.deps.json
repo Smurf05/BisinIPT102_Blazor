@@ -423,8 +423,9 @@
           "Microsoft.Data.SqlClient": "6.1.4"
         },
         "runtime": {
-          "IPT102BisInRepository.dll": {
-            "fileVersion": "0.0.0.0"
+          "IPT102BisinRepository.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
           }
         }
       }

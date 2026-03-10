@@ -1,0 +1,297 @@
+﻿@page "/residents"
+@inject IGetResident GetResident
+@inject ICreateResident CreateResident
+@inject IUpdateResident UpdateResident
+@inject IDeleteResident DeleteResident
+@rendermode InteractiveServer
+
+<PageTitle>Residents</PageTitle>
+
+<h1>Resident Management</h1>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert @messageClass" role="alert">
+        @message
+        <button type="button" class="btn-close" @onclick="() => message = string.Empty">✕</button>
+    </div>
+}
+
+<!-- Search Bar -->
+<div class="search-bar">
+    <input type="text" placeholder="Search by code, name..." @bind="searchText" @bind:event="oninput" />
+    @if (!string.IsNullOrEmpty(searchText))
+    {
+        <button class="btn-clear" @onclick="() => searchText = string.Empty">Clear</button>
+    }
+    <span class="total-count">Total: @FilteredResidents.Count()</span>
+</div>
+
+<!-- Resident Form -->
+<div class="form-container">
+    <h3>@(isEditMode ? "✏️ Edit Resident" : "➕ New Resident")</h3>
+
+    <EditForm Model="currentResident" OnValidSubmit="HandleSave" FormName="residentForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Code <span class="required">*</span></label>
+                <InputText @bind-Value="currentResident.Code" placeholder="Enter code" />
+            </div>
+
+            <div class="form-group">
+                <label>First Name <span class="required">*</span></label>
+                <InputText @bind-Value="currentResident.FirstName" placeholder="Enter first name" />
+            </div>
+
+            <div class="form-group">
+                <label>Last Name <span class="required">*</span></label>
+                <InputText @bind-Value="currentResident.LastName" placeholder="Enter last name" />
+            </div>
+
+            <div class="form-group">
+                <label>Middle Name</label>
+                <InputText @bind-Value="currentResident.MiddleName" placeholder="Enter middle name" />
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <InputSelect @bind-Value="currentResident.Gender">
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </InputSelect>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <InputDate @bind-Value="currentResident.DateOfBirth" />
+            </div>
+
+            <div class="form-group">
+                <label>Civil Status</label>
+                <InputSelect @bind-Value="currentResident.CivilStatus">
+                    <option value="">-- Select --</option>
+                    <option value="Single">Single</option>
+                    <option value="Married">Married</option>
+                    <option value="Widowed">Widowed</option>
+                    <option value="Separated">Separated</option>
+                </InputSelect>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save" disabled="@isSaving">
+                @(isSaving ? "Saving..." : (isEditMode ? "Update" : "Save"))
+            </button>
+            <button type="button" class="btn-cancel" @onclick="ClearForm">Cancel</button>
+        </div>
+    </EditForm>
+</div>
+
+<!-- Residents Table -->
+<div class="table-container">
+    <div class="table-header">
+        <h3>📋 Residents List</h3>
+        <button class="btn-refresh" @onclick="LoadResidents" disabled="@isLoading">
+            @(isLoading ? "Loading..." : "🔄 Refresh")
+        </button>
+    </div>
+
+    @if (isLoading)
+    {
+        <p>Loading residents...</p>
+    }
+    else if (!residents.Any())
+    {
+        <p>No residents found.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Last Name</th>
+                    <th>First Name</th>
+                    <th>Middle Name</th>
+                    <th>Gender</th>
+                    <th>Date of Birth</th>
+                    <th>Civil Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var resident in FilteredResidents)
+                {
+                    <tr>
+                        <td>@resident.Code</td>
+                        <td>@resident.LastName</td>
+                        <td>@resident.FirstName</td>
+                        <td>@resident.MiddleName</td>
+                        <td>@resident.Gender</td>
+                        <td>@resident.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                        <td>@resident.CivilStatus</td>
+                        <td class="actions">
+                            <button class="btn-edit" @onclick="() => EditResident(resident)">✏️ Edit</button>
+                            <button class="btn-delete" @onclick="() => ConfirmDelete(resident)">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- Delete Confirmation Dialog -->
+@if (showDeleteConfirm)
+{
+    <div class="modal-overlay">
+        <div class="modal-dialog">
+            <h4>Confirm Delete</h4>
+            <p>Are you sure you want to delete <strong>@residentToDelete?.FirstName @residentToDelete?.LastName</strong>?</p>
+            <div class="modal-actions">
+                <button class="btn-delete" @onclick="HandleDelete">Yes, Delete</button>
+                <button class="btn-cancel" @onclick="() => showDeleteConfirm = false">Cancel</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<ResidentModel> residents = new();
+    private ResidentModel currentResident = new() { DateOfBirth = DateTime.Now };
+    private ResidentModel? residentToDelete;
+
+    private string searchText = string.Empty;
+    private string message = string.Empty;
+    private string messageClass = string.Empty;
+    private bool isEditMode = false;
+    private bool isLoading = true;
+    private bool isSaving = false;
+    private bool showDeleteConfirm = false;
+
+    private IEnumerable<ResidentModel> FilteredResidents =>
+        string.IsNullOrWhiteSpace(searchText)
+            ? residents
+            : residents.Where(r =>
+                (r.Code?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true) ||
+                (r.FirstName?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true) ||
+                (r.LastName?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true) ||
+                (r.MiddleName?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadResidents();
+    }
+
+    private async Task LoadResidents()
+    {
+        isLoading = true;
+        try
+        {
+            var result = await GetResident.GetAllAsync();
+            residents = result.ToList();
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Error loading residents: {ex.Message}", "alert-error");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleSave()
+    {
+        if (string.IsNullOrWhiteSpace(currentResident.Code) ||
+            string.IsNullOrWhiteSpace(currentResident.FirstName) ||
+            string.IsNullOrWhiteSpace(currentResident.LastName))
+        {
+            ShowMessage("Please fill in all required fields (Code, First Name, Last Name).", "alert-error");
+            return;
+        }
+
+        isSaving = true;
+        try
+        {
+            if (isEditMode)
+            {
+                await UpdateResident.UpdateAsync(currentResident);
+                ShowMessage("Resident updated successfully!", "alert-success");
+            }
+            else
+            {
+                var newId = await CreateResident.CreateAsync(currentResident);
+                currentResident.Rid = newId;
+                ShowMessage("Resident created successfully!", "alert-success");
+            }
+
+            ClearForm();
+            await LoadResidents();
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Error saving resident: {ex.Message}", "alert-error");
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void EditResident(ResidentModel resident)
+    {
+        currentResident = new ResidentModel
+        {
+            Rid = resident.Rid,
+            Code = resident.Code,
+            FirstName = resident.FirstName,
+            LastName = resident.LastName,
+            MiddleName = resident.MiddleName,
+            Gender = resident.Gender,
+            DateOfBirth = resident.DateOfBirth,
+            CivilStatus = resident.CivilStatus
+        };
+        isEditMode = true;
+    }
+
+    private void ConfirmDelete(ResidentModel resident)
+    {
+        residentToDelete = resident;
+        showDeleteConfirm = true;
+    }
+
+    private async Task HandleDelete()
+    {
+        if (residentToDelete is null) return;
+
+        try
+        {
+            await DeleteResident.DeleteAsync(residentToDelete.Rid);
+            ShowMessage("Resident deleted successfully!", "alert-success");
+            await LoadResidents();
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Error deleting resident: {ex.Message}", "alert-error");
+        }
+        finally
+        {
+            showDeleteConfirm = false;
+            residentToDelete = null;
+        }
+    }
+
+    private void ClearForm()
+    {
+        currentResident = new ResidentModel { DateOfBirth = DateTime.Now };
+        isEditMode = false;
+    }
+
+    private void ShowMessage(string text, string cssClass)
+    {
+        message = text;
+        messageClass = cssClass;
+    }
+}

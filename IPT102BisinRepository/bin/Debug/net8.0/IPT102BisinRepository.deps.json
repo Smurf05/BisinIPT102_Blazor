@@ -6,14 +6,14 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {
-      "IPT102BisInRepository/1.0.0": {
+      "IPT102BisinRepository/1.0.0": {
         "dependencies": {
           "Dapper": "2.1.66",
           "IPT102BisinDomain": "1.0.0",
           "Microsoft.Data.SqlClient": "6.1.4"
         },
         "runtime": {
-          "IPT102BisInRepository.dll": {}
+          "IPT102BisinRepository.dll": {}
         }
       },
       "Azure.Core/1.50.0": {
@@ -419,7 +419,7 @@
     }
   },
   "libraries": {
-    "IPT102BisInRepository/1.0.0": {
+    "IPT102BisinRepository/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
