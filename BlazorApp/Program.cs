@@ -2,9 +2,11 @@ using BlazorApp.Components;
 using IPT102BisInDomain.Commands;
 using IPT102BisInDomain.Queries;
 using IPT102BisInFramework.Commands;
+using IPT102BisInFramework.Data;
 using IPT102BisInFramework.Queries;
 using IPT102BisInRepository.Interfaces;
 using IPT102BisInRepository;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,10 +14,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Register Repository with connection string
+// Register DbContext
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
+builder.Services.AddDbContext<BisinDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+// Register Repository with connection string (existing Dapper setup)
 builder.Services.AddScoped<IRepository>(_ => new Repository(connectionString));
 
 // Register CRUD services

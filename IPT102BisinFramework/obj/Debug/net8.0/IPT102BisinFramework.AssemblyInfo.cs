@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IPT102BisinFramework")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aeb86bc8ee411d9d8648f71e809944410e713ec4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3816fe387d0d8017ede4536bf3951bcfe7059d50")]
 [assembly: System.Reflection.AssemblyProductAttribute("IPT102BisinFramework")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IPT102BisinFramework")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

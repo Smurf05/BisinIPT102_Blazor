@@ -70,3 +70,5 @@ C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\obj\Debug\net8.0\IP
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\obj\Debug\net8.0\refint\IPT102BisinFramework.dll
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\obj\Debug\net8.0\IPT102BisinFramework.pdb
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\obj\Debug\net8.0\ref\IPT102BisinFramework.dll
+C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\bin\Debug\net8.0\IPT102BisinFramework.runtimeconfig.json
+C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinFramework\obj\Debug\net8.0\IPT102BisinFramework.genruntimeconfig.cache

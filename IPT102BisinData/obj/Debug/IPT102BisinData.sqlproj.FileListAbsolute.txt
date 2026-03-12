@@ -26,7 +26,3 @@ C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\bin\Debug\IPT102BisinDat
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.sqlproj.AssemblyReference.cache
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.dll
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.pdb
-C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\Model.xml
-C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\refactor.xml
-C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\postdeploy.sql
-C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\predeploy.sql
