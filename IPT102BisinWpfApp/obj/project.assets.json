@@ -2416,11 +2416,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisinWpfApp\\IPT102BisinWpfApp.csproj",
+      "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisinWpfApp\\IPT102BisinWpfApp.csproj",
       "projectName": "IPT102BisinWpfApp",
-      "projectPath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisinWpfApp\\IPT102BisinWpfApp.csproj",
+      "projectPath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisinWpfApp\\IPT102BisinWpfApp.csproj",
       "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisinWpfApp\\obj\\",
+      "outputPath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisinWpfApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2442,14 +2442,14 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInDomain\\IPT102BisInDomain.csproj": {
-              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInDomain\\IPT102BisInDomain.csproj"
+            "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInDomain\\IPT102BisInDomain.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInDomain\\IPT102BisInDomain.csproj"
             },
-            "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInFramework\\IPT102BisInFramework.csproj": {
-              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInFramework\\IPT102BisInFramework.csproj"
+            "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInFramework\\IPT102BisInFramework.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInFramework\\IPT102BisInFramework.csproj"
             },
-            "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInRepository\\IPT102BisInRepository.csproj": {
-              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisInRepository\\IPT102BisInRepository.csproj"
+            "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInRepository\\IPT102BisInRepository.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisInRepository\\IPT102BisInRepository.csproj"
             }
           }
         }

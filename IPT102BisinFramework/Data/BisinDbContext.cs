@@ -10,6 +10,7 @@ namespace IPT102BisInFramework.Data
         }
 
         public DbSet<ResidentModel> Residents { get; set; }
+        public DbSet<UserAccountModel> UserAccounts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -27,6 +28,18 @@ namespace IPT102BisInFramework.Data
                 entity.Property(e => e.Gender).HasMaxLength(10);
                 entity.Property(e => e.CivilStatus).HasMaxLength(20);
                 entity.Property(e => e.DateOfBirth).HasColumnType("date");
+            });
+
+            modelBuilder.Entity<UserAccountModel>(entity =>
+            {
+                entity.ToTable("UserAccounts");
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.UserName).HasMaxLength(100).IsRequired();
+                entity.Property(e => e.PasswordHash).IsRequired();
+                entity.Property(e => e.CreatedAt).HasColumnType("datetime2");
+
+                entity.HasIndex(e => e.UserName).IsUnique();
             });
         }
     }

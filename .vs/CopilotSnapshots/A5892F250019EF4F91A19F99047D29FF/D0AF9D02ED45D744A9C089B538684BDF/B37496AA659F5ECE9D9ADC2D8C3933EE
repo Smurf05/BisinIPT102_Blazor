@@ -1,0 +1,67 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Login</PageTitle>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h3>Login</h3>
+
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="alert @messageClass">@message</div>
+        }
+
+        <EditForm Model="model" OnValidSubmit="HandleLogin">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label>Username</label>
+                <InputText @bind-Value="model.UserName" />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <InputText @bind-Value="model.Password" type="password" />
+            </div>
+
+            <div class="auth-actions">
+                <button type="submit" class="btn-save">Login</button>
+            </div>
+        </EditForm>
+
+        <p class="auth-links">
+            No account yet? <a href="/register">Register here</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    private LoginInputModel model = new();
+    private string message = string.Empty;
+    private string messageClass = string.Empty;
+
+    private async Task HandleLogin()
+    {
+        var result = await AuthService.LoginAsync(model.UserName, model.Password);
+
+        message = result.Message;
+        messageClass = result.Success ? "alert-success" : "alert-error";
+
+        if (result.Success)
+        {
+            NavigationManager.NavigateTo("/residents", true);
+        }
+    }
+
+    private class LoginInputModel
+    {
+        [Required]
+        public string UserName { get; set; } = string.Empty;
+
+        [Required]
+        public string Password { get; set; } = string.Empty;
+    }
+}

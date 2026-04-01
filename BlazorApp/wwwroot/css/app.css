@@ -321,3 +321,40 @@ td.actions {
     justify-content: flex-end;
     margin-top: 1.5rem;
 }
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 2rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+}
+
+.auth-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.auth-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.auth-links {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.nav-logout {
+    width: 100%;
+    text-align: left;
+}

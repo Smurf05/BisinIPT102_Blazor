@@ -26,3 +26,9 @@ C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\bin\Debug\IPT102BisinDat
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.sqlproj.AssemblyReference.cache
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.dll
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinData\obj\Debug\IPT102BisinData.pdb
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\bin\Debug\IPT102BisinData.dacpac
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\bin\Debug\IPT102BisinData.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\bin\Debug\IPT102BisinData.pdb
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\obj\Debug\IPT102BisinData.sqlproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\obj\Debug\IPT102BisinData.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinData\obj\Debug\IPT102BisinData.pdb

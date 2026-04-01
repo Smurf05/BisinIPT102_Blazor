@@ -1,0 +1,49 @@
+﻿@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<nav class="nav-menu">
+    <div class="nav-brand">
+        <h3>🏠 Resident System</h3>
+    </div>
+    <ul>
+        <li>
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                Home
+            </NavLink>
+        </li>
+
+        <AuthorizeView>
+            <Authorized>
+                <li>
+                    <NavLink class="nav-link" href="residents">
+                        Residents
+                    </NavLink>
+                </li>
+                <li>
+                    <button class="btn-cancel nav-logout" @onclick="HandleLogout">Logout</button>
+                </li>
+            </Authorized>
+            <NotAuthorized>
+                <li>
+                    <NavLink class="nav-link" href="login">
+                        Login
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink class="nav-link" href="register">
+                        Register
+                    </NavLink>
+                </li>
+            </NotAuthorized>
+        </AuthorizeView>
+    </ul>
+</nav>
+
+@code {
+    private async Task HandleLogout()
+    {
+        await AuthService.LogoutAsync();
+        NavigationManager.NavigateTo("/login");
+    }
+}
+

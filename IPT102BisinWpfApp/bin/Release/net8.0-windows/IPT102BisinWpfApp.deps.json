@@ -577,9 +577,8 @@
       "System.ValueTuple/4.5.0": {},
       "IPT102BisinDomain/1.0.0": {
         "runtime": {
-          "IPT102BisinDomain.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+          "IPT102BisInDomain.dll": {
+            "fileVersion": "0.0.0.0"
           }
         }
       },
@@ -591,9 +590,8 @@
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.25"
         },
         "runtime": {
-          "IPT102BisinFramework.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+          "IPT102BisInFramework.dll": {
+            "fileVersion": "0.0.0.0"
           }
         }
       },
@@ -604,9 +602,8 @@
           "Microsoft.Data.SqlClient": "6.1.4"
         },
         "runtime": {
-          "IPT102BisinRepository.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+          "IPT102BisInRepository.dll": {
+            "fileVersion": "0.0.0.0"
           }
         }
       },

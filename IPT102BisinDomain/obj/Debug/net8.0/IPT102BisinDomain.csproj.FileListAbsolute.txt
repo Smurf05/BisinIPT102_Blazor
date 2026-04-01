@@ -46,3 +46,15 @@ C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinDomain\obj\Debug\net8.0\IPT10
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinDomain\obj\Debug\net8.0\refint\IPT102BisinDomain.dll
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.pdb
 C:\Users\LENOVO\Desktop\BISINIPT102_NEW\IPT102BisinDomain\obj\Debug\net8.0\ref\IPT102BisinDomain.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\bin\Debug\net8.0\IPT102BisinDomain.deps.json
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\bin\Debug\net8.0\IPT102BisinDomain.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\bin\Debug\net8.0\IPT102BisinDomain.pdb
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.sourcelink.json
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\refint\IPT102BisinDomain.dll
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\IPT102BisinDomain.pdb
+C:\Users\LENOVO\Desktop\BisinIPT102_Blazor\IPT102BisinDomain\obj\Debug\net8.0\ref\IPT102BisinDomain.dll

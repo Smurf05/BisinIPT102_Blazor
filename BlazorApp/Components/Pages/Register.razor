@@ -1,0 +1,84 @@
+@page "/register"
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Register</PageTitle>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h3>Register</h3>
+
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="alert @messageClass">@message</div>
+        }
+
+        <EditForm Model="model" OnValidSubmit="HandleRegister">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label>Username</label>
+                <InputText @bind-Value="model.UserName" />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <InputText @bind-Value="model.Password" type="password" />
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <InputText @bind-Value="model.ConfirmPassword" type="password" />
+            </div>
+
+            <div class="auth-actions">
+                <button type="submit" class="btn-save">Register</button>
+            </div>
+        </EditForm>
+
+        <p class="auth-links">
+            Already have an account? <a href="/login">Login here</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    private RegisterInputModel model = new();
+    private string message = string.Empty;
+    private string messageClass = string.Empty;
+
+    private async Task HandleRegister()
+    {
+        if (model.Password != model.ConfirmPassword)
+        {
+            message = "Password and Confirm Password do not match.";
+            messageClass = "alert-error";
+            return;
+        }
+
+        var result = await AuthService.RegisterAsync(model.UserName, model.Password);
+
+        message = result.Message;
+        messageClass = result.Success ? "alert-success" : "alert-error";
+
+        if (result.Success)
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+    }
+
+    private class RegisterInputModel
+    {
+        [Required]
+        [MinLength(4)]
+        public string UserName { get; set; } = string.Empty;
+
+        [Required]
+        [MinLength(6)]
+        public string Password { get; set; } = string.Empty;
+
+        [Required]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

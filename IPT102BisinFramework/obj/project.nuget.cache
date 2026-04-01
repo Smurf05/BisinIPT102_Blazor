@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "HVAVfPQAFSc=",
+  "dgSpecHash": "Db34q2wCxvQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\LENOVO\\Desktop\\BISINIPT102_NEW\\IPT102BisinFramework\\IPT102BisinFramework.csproj",
+  "projectFilePath": "C:\\Users\\LENOVO\\Desktop\\BisinIPT102_Blazor\\IPT102BisinFramework\\IPT102BisinFramework.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\LENOVO\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

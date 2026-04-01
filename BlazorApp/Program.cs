@@ -1,4 +1,5 @@
 using BlazorApp.Components;
+using BlazorApp.Services;
 using IPT102BisInDomain.Commands;
 using IPT102BisInDomain.Queries;
 using IPT102BisInFramework.Commands;
@@ -6,6 +7,7 @@ using IPT102BisInFramework.Data;
 using IPT102BisInFramework.Queries;
 using IPT102BisInRepository.Interfaces;
 using IPT102BisInRepository;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +15,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddAuthorizationCore();
+builder.Services.AddCascadingAuthenticationState();
+builder.Services.AddScoped<CustomAuthStateProvider>();
+builder.Services.AddScoped<AuthenticationStateProvider>(sp => sp.GetRequiredService<CustomAuthStateProvider>());
+builder.Services.AddScoped<AuthService>();
 
 // Register DbContext
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
